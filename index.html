@@ -184,13 +184,13 @@ footer p{margin:6px 0;max-width:75ch}
  <div class="wrap">
   <h2 style="font-size:32px">I ara, vosaltres! Quina proposta encaixa amb el vostre grup?</h2>
   <p>Grup de Treball de Ràdio i Audiovisuals · CRP Osona · Servei Educatiu d'Osona. Amb el suport dels mentors de cultura digital i de l'assessorament LIC.</p>
-  <p style="font-size:14px;opacity:.85">Els materials s'obren a Google Drive; alguns documents de treball requereixen haver iniciat sessió amb un compte XTEC.</p>
+  <p style="font-size:14px;opacity:.85">Els materials s'obren a Google Drive i són accessibles sense iniciar sessió.</p>
  </div>
 </footer>
 
 <script>
 {
-const D=id=>`https://drive.google.com/file/d/${id}/view`, G=id=>`https://docs.google.com/document/d/${id}/edit`, S=id=>`https://docs.google.com/spreadsheets/d/${id}/edit`;
+const D=id=>`https://drive.google.com/file/d/${id}/view`, G=id=>`https://docs.google.com/document/d/${id}/edit`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const START=new Date(2026,8,1), END=new Date(2027,5,30), FINAL=[2027,5,22];
 const pos=d=>Math.max(0,Math.min(100,(d-START)/(END-START)*100));
@@ -276,8 +276,8 @@ document.getElementById('tuts').innerHTML=
  col("Amb intel·ligència artificial",[["Falques de ràdio amb IA multimodal",G("19UdoTxF04UgJB14dVTFyEteTgdHw04j83lxOdUQMl4Y")],["Creació de músiques amb IA",G("1qZXXNpSpA_nF_j20IlVinl3_VxN3uKROrARqddJPccA")]]);
 document.getElementById('recs').innerHTML=
  col("Maleta audiovisual",[["La maleta audiovisual a l'XTEC","https://projectes.xtec.cat/digital/equipaments-i-infraestructures/maleta-audiovisual/","Components, il·luminació, so i vídeos"],["Manual d'ús de la maleta",D("1SXrAoVRuq6yZjmVRpzHkwAC_zwNekj9w"),"PDF complet"],["Presentació: components i aplicacions","https://ja.cat/maletaaudiovisualCRPosona"]])+
- col("Projectes i difusió",[["Canal de Reporters","https://projectes.xtec.cat/canaldereporters/"],["Projecte Focus","https://projectes.xtec.cat/focus/"],["Inserir Sinapsi al Nodes",G("1R8EvYCdkKhjk41WrtNaHWNwRIje9b-hSG3IWtF-s2O8"),"Perquè les produccions surtin al web del centre"],["Formulari d'entregues","https://ja.cat/Formulari_Repositori_audiovisual"]])+
- col("Per aprendre'n més",[["Repositori de recursos de ràdio i audiovisuals",S("1vuTtOsGprYgnx4x60Om2hpgk01OqzTT_AiBLB-sW99A"),"Més de 60 enllaços classificats per categoria"],["Calaix de sons",S("10u5lmw79adYZSZ8SHdh9W8EhjWoO6E0AQzFZeRZw0g8"),"Efectes: reaccions, concurs, ambient, llocs"],["Com fer una ràdio (guia LADA)",D("1iVVxMzFzhJnJsKHEiEXPTTFKXnuWpHwN"),"PDF en castellà"],["Com fer entrevistes (guia LADA)",D("1_VwLz6pfNgYuE0jJngzDHOJ1ETEn37GC"),"PDF en castellà"],["Carpeta d'activitats 26-27","https://drive.google.com/drive/folders/1CZoEQlFlc4djYT-w9fe2kTUE6WQAlqqv","Unitat del grup de treball"]]);
+ col("Projectes i difusió",[["Canal de Reporters","https://projectes.xtec.cat/canaldereporters/"],["Projecte Focus","https://projectes.xtec.cat/focus/"],["Formulari d'entregues","https://ja.cat/Formulari_Repositori_audiovisual"]])+
+ col("Per aprendre'n més",[["Carpeta d'activitats 26-27","https://drive.google.com/drive/folders/1CZoEQlFlc4djYT-w9fe2kTUE6WQAlqqv","Unitat del grup de treball"]]);
 }
 </script>
 </body>
