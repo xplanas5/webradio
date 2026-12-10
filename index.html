@@ -14,10 +14,10 @@
    PICTURE the dial: each proposal as a lane on a Sep–Jun frequency scale, needle at today
    COLOUR white ground, studio red #b5121b fields, ink #1a1a1f, audiovisual blue #1d4e89, cream dial face
    TYPE Barlow Condensed 700 (dial lettering) + Barlow
-   LAYOUT title across the top of the red band with the dial beneath; then slides, activities, delivery, resources */
+   LAYOUT title across the top of the red band with the dial beneath; then presentation, productions, activities, delivery, resources */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#1a1a1f,#f1efe9);--mute:light-dark(#5b5b66,#a9a7a0);--red:light-dark(#b5121b,#8f1118);--redt:#fff;--face:light-dark(#fff6ea,#231f1c);--line:light-dark(#d9d3c7,#3a3631);--blue:light-dark(#1d4e89,#7fb0ec);--radio:light-dark(#b5121b,#ff7b7b);--panel:light-dark(#f6f3ee,#1d1c1f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;font-feature-settings:"locl" 0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -62,22 +62,16 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid currentColor;font-weight:600;text-decoration:none;background:transparent;color:inherit;font-size:15px;cursor:pointer}
 .btn.fill{background:var(--red);color:#fff;border-color:var(--red)}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
-.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:20px}
-.slide{flex:0 0 min(100%,760px);aspect-ratio:16/9;scroll-snap-align:start;border-radius:14px;padding:clamp(18px,3vw,36px);background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
-.slide.cover{background:var(--red);color:#fff;border:0;justify-content:flex-end}
-.slide.cover h3{font-size:clamp(32px,5vw,52px)}
-.slide h3{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
-.slide ul{margin:0;padding-left:20px}
-.slide li{margin:3px 0}
-.slide .n{margin-top:auto;padding-top:10px;font:600 13px Barlow;color:var(--mute)}
-.slide.cover .n{color:#ffd9d9}
-.slide table{border-collapse:collapse;width:100%;font-size:15px}
-.slide td,.slide th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.slide td:last-child{white-space:nowrap}
 .dhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.dctl{display:flex;gap:8px;align-items:center}
-.dctl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
-.dctl span{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center;color:var(--mute)}
+.embed{position:relative;aspect-ratio:16/9;margin-top:20px;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.embed.slides{background:var(--panel)}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
+.prod{display:flex;flex-direction:column;gap:6px}
+.prod .embed{margin:0 0 6px}
+.prod .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.prod h4{margin:0;font:700 21px/1.1 "Barlow Condensed"}
+.prod p{margin:0;color:var(--mute);font-size:15px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -109,11 +103,11 @@ footer{background:var(--red);color:#fff}
 footer p{margin:6px 0;max-width:75ch}
 .note{font-size:14px;color:var(--mute);margin-top:10px}
 @media(max-width:820px){.hero .top{grid-template-columns:1fr}}
-@media(max-width:600px){nav b{width:100%}.lane .nm small{display:none}.slide{aspect-ratio:auto;min-height:320px}.scale span:nth-child(even){display:none}}
+@media(max-width:600px){nav b{width:100%}.lane .nm small{display:none}.scale span:nth-child(even){display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b><span class="lamp" aria-hidden="true"></span>Ràdio i audiovisuals</b><a href="#presentacio">Presentació</a><a href="#activitats">Activitats</a><a href="#entregues">Com entregar</a><a href="#tutorials">Tutorials</a><a href="#recursos">Recursos</a></div></nav>
+<nav><div class="wrap"><b><span class="lamp" aria-hidden="true"></span>Ràdio i audiovisuals</b><a href="#presentacio">Presentació</a><a href="#produccions">Produccions</a><a href="#activitats">Activitats</a><a href="#entregues">Com entregar</a><a href="#tutorials">Tutorials</a><a href="#recursos">Recursos</a></div></nav>
 
 <header class="hero band">
  <div class="wrap">
@@ -137,23 +131,32 @@ footer p{margin:6px 0;max-width:75ch}
 <section class="band" id="presentacio">
  <div class="wrap">
   <div class="dhead">
-   <div><h2>La presentació als centres</h2><p class="note" style="margin:6px 0 0">Versió en text de les diapositives «Ràdio i audiovisuals a l'aula – CRP Osona 26-27». Les imatges són a l'original.</p></div>
-   <div class="dctl"><button id="prev" aria-label="Diapositiva anterior">‹</button><span id="cnt">1 / 12</span><button id="next" aria-label="Diapositiva següent">›</button><a class="btn" href="https://docs.google.com/presentation/d/1PrERNGMXqMQHzYXkuGALiPtyq7XLgUpNSKv9j03kJwU/edit">Obrir l'original</a></div>
+   <div><h2>La presentació als centres</h2><p class="note" style="margin:6px 0 0">«Ràdio i audiovisuals a l'aula – CRP Osona 26-27»</p></div>
+   <a class="btn" href="https://docs.google.com/presentation/d/1PrERNGMXqMQHzYXkuGALiPtyq7XLgUpNSKv9j03kJwU/edit">Obrir en una pestanya nova</a>
   </div>
-  <div class="deck" id="deck" tabindex="0" aria-label="Diapositives de la presentació"></div>
+  <div class="embed slides"><iframe src="https://docs.google.com/presentation/d/1PrERNGMXqMQHzYXkuGALiPtyq7XLgUpNSKv9j03kJwU/embed?start=false&amp;loop=false&amp;delayms=5000" title="Presentació Ràdio i audiovisuals a l'aula" allowfullscreen loading="lazy"></iframe></div>
  </div>
 </section>
 
-<section class="band alt" id="activitats">
+<section class="band alt" id="produccions">
+ <div class="wrap">
+  <h2>Produccions dels centres</h2>
+  <p class="note" style="font-size:16px">Exemples de treballs fets per l'alumnat dels centres participants.</p>
+  <div class="filters" role="group" aria-label="Filtra les produccions" id="pfilters"></div>
+  <div class="prods" id="prods"></div>
+ </div>
+</section>
+
+<section class="band" id="activitats">
  <div class="wrap">
   <h2>Activitats del curs 2026-27</h2>
-  <p class="note" style="font-size:16px">Totes les propostes del grup de treball, per trimestre. Les marcades «Osona» són les que proposem als centres del territori, amb el seu calendari.</p>
+  <p class="note" style="font-size:16px">Totes les propostes del grup de treball, per trimestre. Les marcades «Osona» porten el calendari proposat als centres del territori.</p>
   <div class="filters" role="group" aria-label="Filtra les activitats" id="filters"></div>
   <div id="list"></div>
  </div>
 </section>
 
-<section class="band" id="entregues">
+<section class="band alt" id="entregues">
  <div class="wrap">
   <h2>Com entregar i compartir</h2>
   <div class="steps">
@@ -166,14 +169,14 @@ footer p{margin:6px 0;max-width:75ch}
  </div>
 </section>
 
-<section class="band alt" id="tutorials">
+<section class="band" id="tutorials">
  <div class="wrap">
   <h2>Tutorials pas a pas</h2>
   <div class="cols" id="tuts"></div>
  </div>
 </section>
 
-<section class="band" id="recursos">
+<section class="band alt" id="recursos">
  <div class="wrap">
   <h2>Recursos compartits</h2>
   <div class="cols" id="recs"></div>
@@ -229,44 +232,36 @@ lanes.innerHTML=os.map(a=>{const s=new Date(...a.os[0]),e=new Date(...a.os[1]);r
  (today>=START&&today<=END?`<div style="position:absolute;inset:0 0 0 var(--lab);pointer-events:none"><div class="needle" style="left:${pos(today)}%"><i>avui</i></div></div>`:'');
 
 /* filters + list */
-const F=[["tot","Totes"],["os","Proposta Osona"],["r","Ràdio"],["a","Audiovisual"]];
+const F=[["tot","Totes"],["r","Ràdio"],["a","Audiovisual"]];
 let cur="tot";
 const fl=document.getElementById('filters'), list=document.getElementById('list');
 const TRI={1:"1r trimestre",2:"2n trimestre",3:"3r trimestre"};
 function render(){
  fl.innerHTML=F.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
- const sel=A.filter(a=>cur==="tot"||(cur==="os"?a.os:a.f===cur));
+ const sel=A.filter(a=>cur==="tot"||a.f===cur);
  list.innerHTML=[1,2,3].map(t=>{const g=sel.filter(a=>a.t===t);if(!g.length)return'';return `<div class="tri"><h3>${TRI[t]}</h3><div class="cards">${g.map(a=>`<article class="card"><div class="meta"><span>${a.c}</span><span class="tag ${a.f==="a"?"av":""}">${a.f==="r"?"Ràdio":"Audiovisual"}</span>${a.os?'<span class="tag os">Osona</span>':''}${a.lv?`<span class="tag">${esc(a.lv)}</span>`:''}</div><h4>${esc(a.n)}</h4>${a.os?`<div class="dates">Calendari: <b>${fdates(a)}</b></div>`:''}<p>${esc(a.d)}</p><div class="links">${a.l.map(([t,u])=>`<a href="${u}">${esc(t)}</a>`).join('')}</div></article>`).join('')}</div></div>`}).join('')||'<p class="empty">Cap activitat amb aquest filtre.</p>';
 }
 fl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('gtra-f',cur)}catch(_){}render()});
 try{const s=localStorage.getItem('gtra-f');if(F.some(f=>f[0]===s))cur=s}catch(_){}
 render();
 
-/* slides */
-const SL=[
-{cv:1,h:"Ràdio i audiovisuals a l'aula",b:"<p style='font-size:20px;margin:0'>Propostes per al curs 2026-2027<br>Grup de Treball de Ràdio i Audiovisuals<br>Servei Educatiu d'Osona</p>"},
-{h:"Objectiu",b:"<p style='font-size:19px'>Dinamitzar un grup de centres que promoguin l'ús de la maleta audiovisual de forma transversal (llengua i CDA) que permetin tenir bones pràctiques que esdevinguin mirall per a altres centres.</p>"},
-{h:"Cap a un grup de treball audiovisual",b:"<p>Volem impulsar un grup de treball de centres per fer de la ràdio i l'audiovisual una eina per a la llengua oral.</p><ul><li>Amb el suport de les assessores LIC i dels mentors</li><li>Objectiu: promoure l'ús del llenguatge oral a l'aula</li><li>Produccions reals: falques, entrevistes, notícies, vídeos</li><li>Compartir experiències i materials entre centres</li></ul>"},
-{h:"Qui som i què us oferim",b:"<ul><li>El suport del Grup de treball de cultura digital, format per CRP de tot Catalunya, actiu des del curs 23-24</li><li>Mentors: dinamitzem activitats de ràdio i audiovisual a partir de la maleta audiovisual. Material de suport i suport tècnic</li><li>Propostes guiades i materials de suport</li><li>Un espai per compartir i difondre les produccions de l'alumnat</li><li>Acompanyament i guiatge de l'assessora LIC en la planificació de continguts</li></ul>"},
-{h:"Les cinc propostes d'un cop d'ull",b:"<table><tr><th>Activitat</th><th>Format</th><th>Calendari</th></tr>"+os.map(a=>`<tr><td>${esc(a.n)}</td><td>${a.f==="r"?"Ràdio":"Audiovisual"}</td><td>${fdates(a)}</td></tr>`).join('')+"</table>"},
-{h:"Embarbussa que fa fort!",b:"<ul><li>Falques sonores amb embarbussaments i jocs lingüístics</li><li>Vocalització, fluïdesa oral, prosòdia i consciència fonològica</li><li>Estructura d'una falca: música, efectes i modulació de veu</li><li>MP3 de màxim 2 minuts, amb el separador de l'activitat</li><li>14 de novembre: Dia Mundial dels Embarbussaments</li></ul>"},
-{h:"Enrola't amb la ràdio",b:"<ul><li>Enregistrem els jocs de rol del recurs Enrola't (XTEC)</li><li>15 jocs per a cicle mitjà i 15 per a cicle superior</li><li>Cada joc inclou una conversa model que serveix de guió radiofònic</li><li>Entonació, ritme, dicció i interacció oral</li><li>Guia didàctica, tutorial d'enregistrament i entradeta</li></ul>"},
-{h:"Gravem una notícia",b:"<ul><li>Notícia en vídeo o ràdio vinculada al Canal de Reporters</li><li>Recerca i contrast d'informació, esperit crític</li><li>Màxim 2 minuts, respectant els drets d'imatge i veu</li><li>Suport: guies, consells de càmera, croma i OBS, acreditacions</li><li>Difusió: #canaldereporters #videoreporters</li></ul>"},
-{h:"Fem un vídeo didàctic (Focus)",b:"<ul><li>Píndola de saber de 2-3 minuts que respon una pregunta curricular</li><li>Preproducció, producció i postproducció</li><li>Grup-classe o grups de 4-5 alumnes</li><li>Guies del professorat i de l'alumnat i «Inspira't! Bones preguntes»</li><li>Difusió: YouTube + Nodes amb l'etiqueta #focus</li></ul>"},
-{h:"Maleta de paraules: poesia sonora",b:"<ul><li>Poema enregistrat amb paraula, música, efectes i silenci</li><li>Escaleta: separador, títol, autor i presentació del grup</li><li>MP3 de màxim 3 minuts, amb permisos de veu signats</li><li>Música i efectes lliures de drets</li><li>21 de març: emissió en fals directe, Dia Mundial de la Poesia</li></ul>"},
-{h:"Recursos compartits",b:"<ul><li>Manual i vídeos tutorials de la maleta audiovisual</li><li>Genially de recursos: imatges, vídeos i programari</li><li>Música lliure de drets i banc de sons de la BBC</li><li>Tutorials d'Audacity i teleapuntadors en línia</li><li>Cursos oberts a Alexandria: Canal de Reporters i Focus</li><li>Carpeta amb totes les activitats del curs 26-27</li></ul>"},
-{h:"Propostes per a l'aula d'acollida",b:"<p>Algunes idees per implementar el treball de la ràdio a l'aula d'acollida, segons el nivell de domini de la llengua catalana.</p><p>Al perfil d'Spotify «acollida.educació» trobareu tots els episodis de les temporades anteriors i els dos capítols especials «La veu dels docents».</p>"}
+/* ---------- produccions dels centres ----------
+   Per afegir-ne una, copieu la línia d'exemple, traieu-ne les // i poseu-hi l'enllaç de YouTube
+   (serveix qualsevol format: watch?v=, youtu.be/, shorts/). f: "r" ràdio o "a" audiovisual. act: codi de l'activitat (opcional). */
+const P=[
+// {yt:"https://www.youtube.com/watch?v=XXXXXXXXXXX",t:"Títol de la producció",centre:"Escola …",curs:"5è",f:"a",act:"1.2.1"},
 ];
-const deck=document.getElementById('deck'), cnt=document.getElementById('cnt');
-deck.innerHTML=SL.map((s,i)=>`<div class="slide ${s.cv?'cover':''}"><h3>${s.h}</h3>${s.b}<div class="n">${i+1} / ${SL.length}</div></div>`).join('');
-const slides=[...deck.children];
-let idx=0;
-const go=i=>{idx=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:slides[idx].offsetLeft-deck.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-document.getElementById('prev').onclick=()=>go(idx-1);
-document.getElementById('next').onclick=()=>go(idx+1);
-deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}});
-deck.addEventListener('scroll',()=>{const x=deck.scrollLeft;let b=0,bd=1e9;slides.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-deck.offsetLeft-x);if(d<bd){bd=d;b=i}});idx=b;cnt.textContent=`${b+1} / ${slides.length}`},{passive:true});
-cnt.textContent=`1 / ${slides.length}`;
+const ytid=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)};
+const pf=document.getElementById('pfilters'), pl=document.getElementById('prods');
+let pcur="tot";
+function renderP(){
+ pf.innerHTML=F.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===pcur}">${l}</button>`).join('');
+ const an=c=>{const a=A.find(x=>x.c===c);return a?a.n:''};
+ const sel=P.filter(p=>ytid(p.yt)&&(pcur==="tot"||p.f===pcur));
+ pl.innerHTML=sel.map(p=>`<article class="prod"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${ytid(p.yt)}" title="${esc(p.t)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="meta">${p.f?`<span class="tag ${p.f==="a"?"av":""}">${p.f==="r"?"Ràdio":"Audiovisual"}</span>`:''}${p.act?`<span>${esc(p.act)} · ${esc(an(p.act))}</span>`:''}</div><h4>${esc(p.t)}</h4><p>${esc(p.centre||'')}${p.curs?` · ${esc(p.curs)}`:''}</p></article>`).join('')||`<p class="empty">${P.length?'Cap producció amb aquest filtre.':'Aviat hi trobareu les produccions dels centres. Envieu-nos les vostres amb el <a href="https://ja.cat/Formulari_Repositori_audiovisual">formulari d\'entregues</a>.'}</p>`;
+}
+pf.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pcur=b.dataset.k;renderP()});
+renderP();
 
 /* tutorials + recursos */
 const col=(h,items)=>`<div><h3>${h}</h3><ul>${items.map(([t,u,s])=>`<li><a href="${u}">${esc(t)}</a>${s?`<span>${esc(s)}</span>`:''}</li>`).join('')}</ul></div>`;
