@@ -141,7 +141,7 @@ footer p{margin:6px 0;max-width:75ch}
 <section class="band alt" id="produccions">
  <div class="wrap">
   <h2>Produccions dels centres</h2>
-  <p class="note" style="font-size:16px">Exemples de treballs fets per l'alumnat dels centres participants.</p>
+  <div class="dhead"><p class="note" style="font-size:16px;margin:0">Exemples de treballs fets per l'alumnat dels centres participants del CRP Osona.</p><a class="btn fill" id="penvia" hidden>Envieu la vostra producció</a></div>
   <div class="filters" role="group" aria-label="Filtra les produccions" id="pfilters"></div>
   <div class="prods" id="prods"></div>
  </div>
@@ -160,7 +160,7 @@ footer p{margin:6px 0;max-width:75ch}
  <div class="wrap">
   <h2>Com entregar i compartir</h2>
   <div class="steps">
-   <div class="step"><b>1. Formulari únic</b>Envieu cada arxiu amb el formulari <a href="https://ja.cat/Formulari_Repositori_audiovisual">ja.cat/Formulari_Repositori_audiovisual</a>. Un formulari per a cada arxiu.</div>
+   <div class="step"><b>1. Formulari d'entrega</b>Envieu cada producció amb el <a href="https://docs.google.com/forms/d/1kdM0mTUzrsxyxxiStOZOe8yiwJa0sRrdz257cev5GqA/viewform">formulari d'entregues del CRP Osona</a>. Un formulari per a cada producció. Un cop revisada, la publicarem a <a href="#produccions">Produccions dels centres</a>.</div>
    <div class="step"><b>2. Nom de l'arxiu</b><code>PREFIX_CODI CENTRE_NOM ESCOLA_núm.mp3</code><br>Prefixos: <code>EMB</code> embarbussaments, <code>ROL</code> Enrola't, <code>POESIA</code> poesia sonora.</div>
    <div class="step"><b>3. Vídeos</b>Pugeu-los a YouTube i inseriu-los en un article del Nodes del centre. Amb les etiquetes apareixen al Canal de Reporters via Sinapsi.</div>
    <div class="step"><b>4. Etiquetes</b>Sempre <code>#canaldereporters</code> més la del format: <code>#radioreporters</code> (àudio) o <code>#videoreporters</code> (vídeo). Focus: <code>#focus</code>. Afegiu-les al quadre Etiquetes de l'article abans de publicar.</div>
@@ -248,20 +248,25 @@ render();
 /* ---------- produccions dels centres ----------
    Per afegir-ne una, copieu la línia d'exemple, traieu-ne les // i poseu-hi l'enllaç de YouTube
    (serveix qualsevol format: watch?v=, youtu.be/, shorts/). f: "r" ràdio o "a" audiovisual. act: codi de l'activitat (opcional). */
+/* Produccions validades al full del CRP Osona (columna Publicar = Sí).
+   PROD_URL: adreça de l'aplicació web de l'Apps Script (acaba en /exec). FORM_URL: enllaç per respondre el formulari. */
+const PROD_URL="https://script.google.com/macros/s/AKfycbzP8JZd132DumtH8FS8SU4JFMv9gLvQHZLONsFHQ50CjbNkynyeGJ4noSDmABg6acLd3A/exec", FORM_URL="https://docs.google.com/forms/d/1kdM0mTUzrsxyxxiStOZOe8yiwJa0sRrdz257cev5GqA/viewform";
 const P=[
 // {yt:"https://www.youtube.com/watch?v=XXXXXXXXXXX",t:"Títol de la producció",centre:"Escola …",curs:"5è",f:"a",act:"1.2.1"},
 ];
 const ytid=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)};
 const pf=document.getElementById('pfilters'), pl=document.getElementById('prods');
-let pcur="tot";
+let pcur="tot", PS=P.slice();
 function renderP(){
  pf.innerHTML=F.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===pcur}">${l}</button>`).join('');
  const an=c=>{const a=A.find(x=>x.c===c);return a?a.n:''};
- const sel=P.filter(p=>ytid(p.yt)&&(pcur==="tot"||p.f===pcur));
- pl.innerHTML=sel.map(p=>`<article class="prod"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${ytid(p.yt)}" title="${esc(p.t)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="meta">${p.f?`<span class="tag ${p.f==="a"?"av":""}">${p.f==="r"?"Ràdio":"Audiovisual"}</span>`:''}${p.act?`<span>${esc(p.act)} · ${esc(an(p.act))}</span>`:''}</div><h4>${esc(p.t)}</h4><p>${esc(p.centre||'')}${p.curs?` · ${esc(p.curs)}`:''}</p></article>`).join('')||`<p class="empty">${P.length?'Cap producció amb aquest filtre.':'Aviat hi trobareu les produccions dels centres. Envieu-nos les vostres amb el <a href="https://ja.cat/Formulari_Repositori_audiovisual">formulari d\'entregues</a>.'}</p>`;
+ const sel=PS.filter(p=>ytid(p.yt)&&(pcur==="tot"||p.f===pcur));
+ pl.innerHTML=sel.map(p=>`<article class="prod"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${ytid(p.yt)}" title="${esc(p.t)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="meta">${p.f?`<span class="tag ${p.f==="a"?"av":""}">${p.f==="r"?"Ràdio":"Audiovisual"}</span>`:''}${p.act?`<span>${esc(p.act)} · ${esc(an(p.act))}</span>`:(p.actNom?`<span>${esc(p.actNom)}</span>`:'')}</div><h4>${esc(p.t)}</h4><p>${[p.centre,p.municipi,p.curs].filter(Boolean).map(esc).join(' · ')}</p>${p.desc?`<p>${esc(p.desc)}</p>`:''}</article>`).join('')||`<p class="empty">${PS.length?'Cap producció amb aquest filtre.':'Aviat hi trobareu les produccions dels centres. Envieu-nos les vostres amb el <a href="'+(FORM_URL||'https://docs.google.com/forms/d/1kdM0mTUzrsxyxxiStOZOe8yiwJa0sRrdz257cev5GqA/viewform')+'">formulari d\'entregues</a>.'}</p>`;
+ const env=document.getElementById('penvia');if(FORM_URL){env.href=FORM_URL;env.hidden=false}
 }
 pf.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pcur=b.dataset.k;renderP()});
 renderP();
+if(PROD_URL)fetch(PROD_URL).then(r=>r.json()).then(d=>{PS=(d.items||[]).concat(P);renderP()}).catch(()=>{});
 
 /* tutorials + recursos */
 const col=(h,items)=>`<div><h3>${h}</h3><ul>${items.map(([t,u,s])=>`<li><a href="${u}">${esc(t)}</a>${s?`<span>${esc(s)}</span>`:''}</li>`).join('')}</ul></div>`;
@@ -271,7 +276,7 @@ document.getElementById('tuts').innerHTML=
  col("Amb intel·ligència artificial",[["Falques de ràdio amb IA multimodal",G("19UdoTxF04UgJB14dVTFyEteTgdHw04j83lxOdUQMl4Y")],["Creació de músiques amb IA",G("1qZXXNpSpA_nF_j20IlVinl3_VxN3uKROrARqddJPccA")]]);
 document.getElementById('recs').innerHTML=
  col("Maleta audiovisual",[["La maleta audiovisual a l'XTEC","https://projectes.xtec.cat/digital/equipaments-i-infraestructures/maleta-audiovisual/","Components, il·luminació, so i vídeos"],["Manual d'ús de la maleta",D("1SXrAoVRuq6yZjmVRpzHkwAC_zwNekj9w"),"PDF complet"],["Presentació: components i aplicacions","https://ja.cat/maletaaudiovisualCRPosona"]])+
- col("Projectes i difusió",[["Canal de Reporters","https://projectes.xtec.cat/canaldereporters/"],["Projecte Focus","https://projectes.xtec.cat/focus/"],["Formulari d'entregues","https://ja.cat/Formulari_Repositori_audiovisual"]])+
+ col("Projectes i difusió",[["Canal de Reporters","https://projectes.xtec.cat/canaldereporters/"],["Projecte Focus","https://projectes.xtec.cat/focus/"],["Formulari d'entregues","https://docs.google.com/forms/d/1kdM0mTUzrsxyxxiStOZOe8yiwJa0sRrdz257cev5GqA/viewform","Només per als centres del CRP Osona"]])+
  col("Per aprendre'n més",[["Carpeta d'activitats 26-27","https://drive.google.com/drive/folders/1CZoEQlFlc4djYT-w9fe2kTUE6WQAlqqv","Unitat del grup de treball"]]);
 }
 </script>
